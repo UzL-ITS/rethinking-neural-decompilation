@@ -1,8 +1,17 @@
 # Rethinking Neural Decompilation
 
-Implementations and reproduction scripts for all research questions in the
-paper. Each experiment has additional setup and execution instructions in its
-own README.
+This repository contains the code and reproduction scripts for
+[Rethinking Neural Decompilation: Candidate Selection as the Hidden
+Bottleneck](https://arxiv.org/abs/2611.02788). The paper investigates why neural
+decompilers can generate correct code across multiple attempts yet struggle to
+select a single correct output. Using LLM4Decompile, we study token prediction,
+compare strategies for ranking generated candidates, and evaluate fine-tuning
+and execution-guided selection on obfuscated binaries.
+
+The experiments cover token-rank analysis, candidate reranking, and obfuscation
+fine-tuning, with the ExeBench-Obfuscated dataset released alongside the code.
+Each experiment has additional setup and execution instructions in its own
+README.
 
 ## Experiments
 
@@ -85,3 +94,19 @@ depend on candidate and metric caches produced by preceding pipeline stages.
 See [requirements.txt](requirements.txt) for the shared dependencies. Core
 packages are `torch`, `transformers`, `vllm`, and `datasets`; experiment-specific
 packages and system requirements are documented in the corresponding README.
+
+## Citation
+
+If you use this code or dataset in your research, please cite our paper:
+
+```bibtex
+@misc{machtle2026rethinkingneuraldecompilation,
+  title         = {Rethinking Neural Decompilation: Candidate Selection as the Hidden Bottleneck},
+  author        = {Felix M{\"a}chtle and Gautham Sriram and Manjil Neupane and Nils Loose and Thomas Eisenbarth},
+  year          = {2026},
+  eprint        = {2611.02788},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2611.02788}
+}
+```
